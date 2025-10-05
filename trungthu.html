@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trung Thu Trọn Vẹn</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to bottom, #1a2a47, #0a1420); 
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            position: relative;
+        }
+
+        .container {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+            max-width: 80%;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: #ffd700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+        }
+
+        p {
+            font-size: 1.5em;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .heart {
+            color: #ff4d4d;
+            font-size: 1.8em;
+            vertical-align: middle;
+            margin: 0 5px;
+        }
+        
+        /* === CSS MỚI CHO LINK CHẠY CODE === */
+        #actionLink {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #ffaa00; /* Màu cam nổi bật */
+            color: #1a2a47; /* Màu chữ tối */
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 1.2em;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.2s;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            cursor: pointer; /* Cho biết đây là đối tượng có thể nhấp */
+        }
+
+        #actionLink:hover {
+            background-color: #ffc44d;
+            transform: translateY(-2px);
+        }
+        /* === HẾT CSS MỚI === */
+
+
+        /* Styles cho đèn lồng */
+        .lantern {
+            position: absolute;
+            bottom: -50px;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 140, 0, 0.7);
+            border-radius: 50% 50% 10% 10%;
+            box-shadow: 0 0 15px 5px rgba(255, 140, 0, 0.5);
+            animation: flyUp 15s linear infinite;
+            opacity: 0;
+            z-index: 5;
+        }
+
+        .lantern::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 10px;
+            background-color: rgba(255, 140, 0, 0.9);
+            border-radius: 50%;
+        }
+
+        .lantern::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 15px;
+            height: 8px;
+            background-color: rgba(255, 140, 0, 0.9);
+            border-radius: 0 0 5px 5px;
+        }
+
+        @keyframes flyUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-120vh) rotate(15deg);
+                opacity: 0;
+            }
+        }
+
+        /* Styles cho các ngôi sao */
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            opacity: 0;
+            animation: twinkle 5s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 0.8; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Chúc Mừng Trung Thu</h1>
+        <p>Chúc bạn Trung Thu Vui Vẻ,</p>
+        <p>Chỉ cần bạn vui <span class="heart">❤️</span></p>
+        <p>là Trung Thu đã trọn vẹn rồi.</p>
+
+        <a href="#" id="actionLink">Nhấp vào để gửi lời chúc đặc biệt!</a>
+        
+    </div>
+
+    <script>
+        
+        // =================================================================
+        // === KHAI BÁO BIẾN DÙNG CHUNG VÀ XỬ LÝ SỰ KIỆN LIÊN KẾT ===
+        // =================================================================
+        
+        // Khai báo biến global cho setInterval để có thể dừng nó sau này
+        let lanternInterval;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Lấy phần tử liên kết bằng ID
+            const myLink = document.getElementById('actionLink');
+            
+            // 2. Thêm bộ lắng nghe sự kiện 'click'
+            myLink.addEventListener('click', function(event) {
+                // **HÀNH ĐỘNG CỰC KỲ QUAN TRỌNG:** Ngăn liên kết chuyển hướng (mặc định của thẻ <a>)
+                event.preventDefault(); 
+                
+                // --- ĐOẠN CODE BẠN MUỐN CHẠY KHI NHẤP VÀO LINK ---
+                
+                // 1. Hiển thị thông báo Alert
+                alert('Lời chúc ấm áp đã được gửi đi! Chúc bạn mọi điều tốt lành.');
+                
+                // 2. Dừng hiệu ứng đèn lồng
+                clearInterval(lanternInterval);
+                
+                // 3. Thay đổi nội dung và ẩn link
+                document.querySelector('h1').innerText = "Lời Chúc Đã Được Kích Hoạt!";
+                myLink.style.display = 'none'; // Ẩn nút sau khi code đã chạy
+
+                // --------------------------------------------------
+            });
+            
+            // Bắt đầu chạy hiệu ứng
+            lanternInterval = setInterval(createLantern, 1000); // Gán vào biến global
+            
+            // Tạo sao
+            for (let i = 0; i < 50; i++) {
+                createStar();
+            }
+        });
+
+
+        // =================================================================
+        // === CÁC HÀM HIỆU ỨNG (Giữ nguyên) ===
+        // =================================================================
+
+        // Hàm tạo hiệu ứng đèn lồng
+        function createLantern() {
+            const lantern = document.createElement('div');
+            lantern.classList.add('lantern');
+            lantern.style.left = Math.random() * 100 + 'vw';
+            lantern.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            lantern.style.animationDelay = (Math.random() * 5) + 's';
+            document.body.appendChild(lantern);
+
+            lantern.addEventListener('animationend', () => {
+                lantern.remove();
+            });
+        }
+
+        // Hàm tạo hiệu ứng sao lấp lánh
+        function createStar() {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            const size = Math.random() * 3 + 1;
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            star.style.top = Math.random() * 100 + 'vh';
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            star.style.animationDelay = (Math.random() * 2) + 's';
+            document.body.appendChild(star);
+        }
+
+    </script>
+
+</body>
+</html>
